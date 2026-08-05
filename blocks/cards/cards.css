@@ -21,6 +21,10 @@
   font-size: 12px;
 }
 
+.cards .cards-card-cta {
+  margin: 16px;
+}
+
 .cards .cards-card-image {
   line-height: 0;
 }

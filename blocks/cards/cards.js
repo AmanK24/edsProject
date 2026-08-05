@@ -6,11 +6,14 @@ export default function decorate(block) {
   [...block.children].forEach((row) => {
     const li = document.createElement('li');
     while (row.firstElementChild) li.append(row.firstElementChild);
-    [...li.children].forEach((div, index, divs) => {
+    [...li.children].forEach((div) => {
       if (div.children.length === 1 && div.querySelector('picture')) div.className = 'cards-card-image';
-      else if (index === divs.length - 1) div.className = 'img-decription';
+      else if (div.querySelector('a')) div.className = 'cards-card-cta';
       else div.className = 'cards-card-body';
     });
+    // the last plain-text div (before the CTA) is the image description
+    const bodyDivs = [...li.children].filter((div) => div.className === 'cards-card-body');
+    if (bodyDivs.length > 1) bodyDivs[bodyDivs.length - 1].className = 'img-decription';
     ul.append(li);
   });
 
