@@ -9,11 +9,16 @@
 
 .cards > ul > li {
   border: 1px solid #dadada;
-  background-color: var(--background-color);
+  background-color: beige;
 }
 
 .cards .cards-card-body {
   margin: 16px;
+}
+
+.cards .img-decription {
+  margin: 16px;
+  font-size: 12px;
 }
 
 .cards .cards-card-image {
